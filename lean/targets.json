@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "12838654f96a9a9499cc7624e456212b842a779c194c16f185b080b61c552cce",
-      "source": {
-        "revision": "7cb98f48ca70ba6169c4af9c8375c0a525be22d3",
-        "path": "README.md",
-        "sha256": "7fa6c3e8d8f69579d9d8384ff9a0d32f6624c8a2b3317e8f776348c949146d08",
-        "authors": [
-          "Farideh Firoozbakht"
-        ],
-        "locator": "Farideh Firoozbakht, OEIS A140173, revision twenty four, lines five and six, the question about every term with at least two digits.",
-        "prior_credit": "Farideh Firoozbakht posed the question in 2008. Amiram Eldar later supplied an extended table using Jud McCranie’s data."
-      },
       "reading": {
         "en": {
           "statement": "For a positive integer $k$, let $\\sigma(k)$ be the sum of all its positive divisors, $\\varphi(k)$ the number of integers in $\\{1,\\ldots,k\\}$ coprime to $k$, and $s(k)$ the sum of its decimal digits. Consider the equation\n$$\\sigma(k)=\\varphi(k)s(k).$$\n\nMust every integer solution $k\\ge 10$ be divisible by $10$?",
@@ -35,7 +23,43 @@
           "title": "Firoozbakht 约数和方程的多位数解是否都以零结尾",
           "value": "一个末位非零的多位数解就能否定断言。肯定的答案必须涵盖任意位数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The input ten is included. One and six are genuine solutions outside the proposed range. There is no upper cutoff.",
+        "correspondence": {
+          "conclusion": "Ten divides the integer.",
+          "correspondence": "The totient counts coprime residues from zero up to but excluding the input. This has the same count as representatives from one through the input, including at one. Digit order does not affect addition. The finite set of divisors contains each divisor once.",
+          "definitions": "Positive integers in ordinary base ten. Sum every positive divisor, including the integer itself.",
+          "hypotheses": "Every positive integer of at least two decimal digits satisfying the equation.",
+          "reviewer": "site-review-thAzCBnk9saYCLvKFLlI8whIy7f_Hk-Ih9DzwpZCVsQ",
+          "scope": "The input ten is included. One and six are genuine solutions outside the proposed range. There is no upper cutoff.",
+          "source_statement": "For a positive integer $k$, let $\\sigma(k)$ be the sum of all its positive divisors, $\\varphi(k)$ the number of integers in $\\{1,\\ldots,k\\}$ coprime to $k$, and $s(k)$ the sum of its decimal digits. Consider the equation\n$$\\sigma(k)=\\varphi(k)s(k).$$\n\nMust every integer solution $k\\ge 10$ be divisible by $10$?"
+        },
+        "dependencies": "Positive divisors, Euler totient, decimal digits, sums, list membership and natural divisibility.",
+        "domains": "Positive integers in ordinary base ten. Sum every positive divisor, including the integer itself.",
+        "evidence": {
+          "audit_sha256": "caae1c49aee694d2e516300da306be163f8057fca7a82965c72578595239dc4d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fe66b08b388d629078ed60395a2c6c966963a1a0e72aeb57258d0a8ec7690889"
+        },
+        "nonvacuity": "At 237000 the divisor sum is 748800 and the totient is 62400. The digit sum is twelve.",
+        "preparer": "site-publication-7cb98f48ca70ba6169c4af9c8375c0a525be22d3",
+        "reviewer": "site-review-thAzCBnk9saYCLvKFLlI8whIy7f_Hk-Ih9DzwpZCVsQ",
+        "source_sha256": "7fa6c3e8d8f69579d9d8384ff9a0d32f6624c8a2b3317e8f776348c949146d08",
+        "target_digest": "12838654f96a9a9499cc7624e456212b842a779c194c16f185b080b61c552cce"
+      },
+      "source": {
+        "authors": [
+          "Farideh Firoozbakht"
+        ],
+        "locator": "Farideh Firoozbakht, OEIS A140173, revision twenty four, lines five and six, the question about every term with at least two digits.",
+        "path": "README.md",
+        "prior_credit": "Farideh Firoozbakht posed the question in 2008. Amiram Eldar later supplied an extended table using Jud McCranie’s data.",
+        "revision": "7cb98f48ca70ba6169c4af9c8375c0a525be22d3",
+        "sha256": "7fa6c3e8d8f69579d9d8384ff9a0d32f6624c8a2b3317e8f776348c949146d08"
+      },
+      "state": "ready",
+      "target_digest": "12838654f96a9a9499cc7624e456212b842a779c194c16f185b080b61c552cce"
     }
   }
 }
