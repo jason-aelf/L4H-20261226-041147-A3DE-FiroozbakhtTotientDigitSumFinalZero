@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero the inequality fails, while the first possible value is one.",
+      "clause": "domain",
+      "conclusion": "The positive domain is enforced before the arithmetic equality counts as a solution.",
+      "definitions": "The first conjunct of membership is strict positivity of that input.",
+      "dependencies": "The domain uses only natural-number order and the positivity conjunct.",
+      "hypotheses": "The integer zero falls outside the OEIS sequence of positive indices and values.",
+      "nonvacuity": "One has divisor sum, totient and digit sum all equal to one.",
+      "quantifiers": "The ambient input variable in each definition is a natural number.",
+      "scope_and_credit": "The restriction to positive numbers comes from the definition of A140173 and its first row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint at one contributes the single divisor one exactly once.",
+      "clause": "divisors",
+      "conclusion": "Summing the divisor itself at each index gives the ordinary divisor sum of exponent one.",
+      "definitions": "The positive divisors of k are exactly the members of the finite set k.divisors.",
+      "dependencies": "ArithmeticFunction.sigma_one_apply at the pinned Mathlib revision uses precisely this sum.",
+      "hypotheses": "Membership supplies a positive input, so conventions for divisors of zero are irrelevant.",
+      "nonvacuity": "For six the divisors one, two, three and six give a total of twelve.",
+      "quantifiers": "The finite sum traverses each positive divisor of the given input once.",
+      "scope_and_credit": "The divisor sum is the left side of Firoozbakht’s defining identity on source line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one the representatives zero and one are each coprime to one, so both counts equal one.",
+      "clause": "totient",
+      "conclusion": "The matching counts implement the same Euler totient in source prose and Lean.",
+      "definitions": "Replacing zero by k in the representative interval preserves its gcd with k.",
+      "dependencies": "Mathlib Nat.totient at the pinned revision defines a filtered cardinality in Finset.range.",
+      "hypotheses": "Positivity ensures both representative sets have the same number of consecutive entries.",
+      "nonvacuity": "For six the coprime representatives are one and five, giving a totient of two.",
+      "quantifiers": "Nat.totient counts every coprime residue represented by a natural below the input.",
+      "scope_and_credit": "The source’s phi notation on line five denotes the ordinary Euler totient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one the singleton digit has sum one and for ten the zero digit contributes nothing.",
+      "clause": "digits",
+      "conclusion": "List.sum returns the sum of digit values in the ordinary decimal expansion.",
+      "definitions": "Base ten is fixed and reversing the digits does not change their sum.",
+      "dependencies": "Pinned Mathlib Nat.digits documents the least significant digit first convention.",
+      "hypotheses": "The input is positive, so Lean’s exceptional empty representation of zero is immaterial.",
+      "nonvacuity": "The digits of 237000 yield two plus three plus seven, hence twelve.",
+      "quantifiers": "The list contains one element for each digit of the positive input.",
+      "scope_and_credit": "The decimal digit sum is the multiplier on line five and is illustrated on line eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ten the divisor sum is eighteen and the product is four, so ten does not satisfy the equation.",
+      "clause": "equation",
+      "conclusion": "The second conjunct is precisely the divisors, totient and digits identity in the source.",
+      "definitions": "The right side is ordinary natural multiplication of the totient and the sum of the digits.",
+      "dependencies": "This comparison uses the previously checked Mathlib divisor, totient and digit definitions.",
+      "hypotheses": "A positive input must satisfy exact equality for membership in the table or in the sequence.",
+      "nonvacuity": "At 237000 the products 62400 times twelve and the computed divisor sum coincide.",
+      "quantifiers": "The same natural number is supplied to the divisor sum, totient and digit functions.",
+      "scope_and_credit": "The source identity is stated on line five and the worked example verifies the direction of multiplication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nine is excluded by the lower bound and ten is included although it fails the equation.",
+      "clause": "length",
+      "conclusion": "The bound restricts the implication to the source’s multidigit terms as stated.",
+      "definitions": "A positive natural has at least two ordinary decimal digits exactly when it is at least ten.",
+      "dependencies": "The decimal place-value definition establishes the equivalence between the bound and digit length.",
+      "hypotheses": "The inclusive lower bound is used together with the actual divisors and digits equation.",
+      "nonvacuity": "The worked example 237000 meets both the bound and the equation, so the implication has genuine inputs.",
+      "quantifiers": "The lower bound applies to each quantified natural input, independently of any finite table.",
+      "scope_and_credit": "Multidigit is the exact domain restriction in Firoozbakht’s question on line six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One and six satisfy the identity but are excluded by the multidigit condition.",
+      "clause": "all",
+      "conclusion": "One violating solution would refute the universal statement, while a positive proof must cover every eligible number.",
+      "definitions": "A term of the sequence means any input satisfying the positive divisor and digit identity.",
+      "dependencies": "No enumeration, candidate table or checked interval is used to restrict the quantifier.",
+      "hypotheses": "Both the multidigit condition and the equation occur before the claimed divisibility.",
+      "nonvacuity": "The positive example 237000 gives a concrete input satisfying both premises.",
+      "quantifiers": "The target quantifies every natural number with no finite upper bound.",
+      "scope_and_credit": "The quantifier implements all multidigit terms from Firoozbakht’s line-six question, including future discoveries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Six has nonzero last digit and is outside the domain, whereas 237000 has remainder zero.",
+      "clause": "end",
+      "conclusion": "The Lean divisibility conclusion states the same last-digit condition as the prose.",
+      "definitions": "Ten divides k exactly when the remainder of k upon division by ten is zero.",
+      "dependencies": "This follows directly from Euclidean division and uses no other conjecture or benchmark.",
+      "hypotheses": "This equivalence requires the ordinary base-ten interpretation used throughout the source.",
+      "nonvacuity": "At the worked example the quotient by ten is 23700, an explicit witness of divisibility.",
+      "quantifiers": "Divisibility is asserted for each individual input satisfying both premises.",
+      "scope_and_credit": "The original question on line six asks whether ten divides each such term.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fe66b08b388d629078ed60395a2c6c966963a1a0e72aeb57258d0a8ec7690889",
+  "repository": "lean4human/L4H-20261226-041147-A3DE-FiroozbakhtTotientDigitSumFinalZero",
+  "reviewer_operation": "site-review-thAzCBnk9saYCLvKFLlI8whIy7f_Hk-Ih9DzwpZCVsQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Lines five and six specify the exact equation and the question about all multidigit terms. The clauses check all arithmetic definitions, the positivity and decimal boundary, the unrestricted upper domain and the precise divisibility conclusion, using the source’s worked example to check nonvacuity.",
+  "source_digest": "7fa6c3e8d8f69579d9d8384ff9a0d32f6624c8a2b3317e8f776348c949146d08",
+  "target_id": "proposition"
+}
