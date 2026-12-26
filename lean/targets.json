@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-041147-A3DE-FiroozbakhtTotientDigitSumFinalZero",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "12838654f96a9a9499cc7624e456212b842a779c194c16f185b080b61c552cce",
+      "source": {
+        "revision": "7cb98f48ca70ba6169c4af9c8375c0a525be22d3",
+        "path": "README.md",
+        "sha256": "7fa6c3e8d8f69579d9d8384ff9a0d32f6624c8a2b3317e8f776348c949146d08",
+        "authors": [
+          "Farideh Firoozbakht"
+        ],
+        "locator": "Farideh Firoozbakht, OEIS A140173, revision twenty four, lines five and six, the question about every term with at least two digits.",
+        "prior_credit": "Farideh Firoozbakht posed the question in 2008. Amiram Eldar later supplied an extended table using Jud McCranie’s data."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $k$, let $\\sigma(k)$ be the sum of all its positive divisors, $\\varphi(k)$ the number of integers in $\\{1,\\ldots,k\\}$ coprime to $k$, and $s(k)$ the sum of its decimal digits. Consider the equation\n$$\\sigma(k)=\\varphi(k)s(k).$$\n\nMust every integer solution $k\\ge 10$ be divisible by $10$?",
+          "title": "Must every multidigit solution of Firoozbakht’s divisor sum equation end in zero",
+          "value": "A single solution of at least two digits with a nonzero last digit would disprove the assertion. A positive answer must cover arbitrarily many digits."
+        },
+        "zh": {
+          "statement": "对正整数 $k$，记 $\\sigma(k)$ 为它的全部正约数之和，$\\varphi(k)$ 为 $\\{1,\\ldots,k\\}$ 中与 $k$ 互素的整数个数，$s(k)$ 为它的十进制数位和。考虑方程\n$$\\sigma(k)=\\varphi(k)s(k).$$\n\n每个满足 $k\\ge 10$ 的整数解是否都能被 $10$ 整除？",
+          "title": "Firoozbakht 约数和方程的多位数解是否都以零结尾",
+          "value": "一个末位非零的多位数解就能否定断言。肯定的答案必须涵盖任意位数。"
+        }
+      }
+    }
+  }
 }
